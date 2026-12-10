@@ -1,0 +1,27 @@
+// Version Fabric (lancer depuis la racine : ./gradlew -p fabric build).
+// Le code commun (mixins vanilla) vit dans ../src/main/java ; ce dossier n'ajoute que fabric.mod.json.
+plugins { id 'fabric-loom' version '1.7-SNAPSHOT' }
+version = mod_version
+group = 'fr.lapapeterie'
+base { archivesName = mod_id + "-fabric" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+sourceSets.main {
+    java.srcDir '../src/main/java'
+    resources.srcDir '../src/main/resources'
+}
+repositories { maven { url = 'https://api.modrinth.com/maven' }; mavenCentral() }
+loom { mixin.defaultRefmapName = "${mod_id}.refmap.json" }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+}
+processResources {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') { expand version: version }
+}
+// Test : ./gradlew -p fabric runClient -Pworld=Test ouvre directement le monde.
+if (project.hasProperty('world')) loom { runs { client { programArgs "--quickPlaySingleplayer", project.world } } }
+if (project.hasProperty("dump")) loom { runs { client { vmArg "-Dlapapeterie.atlas.dump=true" } } }

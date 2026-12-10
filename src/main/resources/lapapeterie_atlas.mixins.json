@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.lapapeterie.atlas.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "fr.lapapeterie.atlas.compat.AtlasMixinPlugin",
+  "client": [
+    "NativeImageAccessor", "TextureAtlasSpriteInvoker", "SpriteLoaderMixin", "TextureAtlasMixin",
+    "SpriteContentsMixin", "ProgramMixin", "ShaderInstanceMixin",
+    "sodium.CompactChunkVertexMixin", "sodium.ShaderLoaderMixin", "sodium.ChunkShaderInterfaceMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

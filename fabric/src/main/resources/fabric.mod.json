@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "lapapeterie_atlas",
+  "version": "${version}",
+  "name": "La Papeterie - Atlas",
+  "description": "Découpe l'atlas des blocs en plusieurs pages GPU pour charger beaucoup de textures haute résolution.",
+  "authors": ["Bready"],
+  "license": "All Rights Reserved",
+  "environment": "client",
+  "depends": { "fabricloader": ">=0.14", "minecraft": "~1.20.1", "java": ">=17" },
+  "mixins": ["lapapeterie_atlas.mixins.json"]
+}

@@ -1,0 +1,8 @@
+build/
+.gradle/
+run/
+logs/
+*/build/
+*/.gradle/
+*/run/
+fabric/run-client.log
