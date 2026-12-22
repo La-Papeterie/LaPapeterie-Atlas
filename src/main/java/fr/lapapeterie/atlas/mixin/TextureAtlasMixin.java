@@ -17,6 +17,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class TextureAtlasMixin extends AbstractTexture {
     @Shadow public abstract ResourceLocation location();
 
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void pa$init(ResourceLocation id, CallbackInfo ci) { fr.lapapeterie.atlas.TextureLimiter.init(); }
+
     @Inject(method = "upload", at = @At("HEAD"))
     private void pa$beginUpload(SpriteLoader.Preparations p, CallbackInfo ci) {
         if (AtlasPages.BLOCKS.equals(location())) {

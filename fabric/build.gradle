@@ -17,6 +17,9 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // Non convertis : seules des classes propres à Sodium et Iris sont utilisées (mixins « ombres »).
+    compileOnly files("../../../Modpacks/Fabric/Mods optionnel/sodium-fabric-0.5.13+mc1.20.1.jar")
+    compileOnly files("../../../Modpacks/Fabric/Mods optionnel/iris-1.7.6+mc1.20.1.jar")
 }
 processResources {
     inputs.property 'version', version

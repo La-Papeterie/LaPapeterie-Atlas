@@ -7,7 +7,9 @@
   "client": [
     "NativeImageAccessor", "TextureAtlasSpriteInvoker", "SpriteLoaderMixin", "TextureAtlasMixin",
     "SpriteContentsMixin", "ProgramMixin", "ShaderInstanceMixin",
-    "sodium.CompactChunkVertexMixin", "sodium.ShaderLoaderMixin", "sodium.ChunkShaderInterfaceMixin"
+    "sodium.CompactChunkVertexMixin", "sodium.ShaderLoaderMixin", "sodium.ChunkShaderInterfaceMixin",
+    "mtr.ArrayOcclusionCacheMixin", "mtr.PassengerRenderHooksMixin", "mtr.CachedResourceMixin", "MapLimiterMixin", "MapLevelMixin",
+    "ombres.RenderSectionManagerMixin", "ombres.SodiumWorldRendererMixin", "ombres.VisibleChunkCollectorMixin", "ombres.RenderRegionMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

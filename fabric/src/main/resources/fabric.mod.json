@@ -3,7 +3,7 @@
   "id": "lapapeterie_atlas",
   "version": "${version}",
   "name": "La Papeterie - Atlas",
-  "description": "Découpe l'atlas des blocs en plusieurs pages GPU pour charger beaucoup de textures haute résolution.",
+  "description": "Découpe l'atlas des blocs en plusieurs pages GPU pour charger beaucoup de textures haute résolution. Avec un shaderpack : adapte les textures à la mémoire vidéo et allège les ombres et les cartes.",
   "authors": ["Bready"],
   "license": "All Rights Reserved",
   "environment": "client",

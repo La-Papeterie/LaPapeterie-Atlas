@@ -37,7 +37,9 @@ public final class PageStitcher {
     }
 
     public static SpriteLoader.Preparations stitch(ResourceLocation location, List<SpriteContents> contents,
-                                                   int mipLevel, Executor executor, int maxSize) {
+                                                   int askedMip, Executor executor, int maxSize) {
+        // Mipmaps coupées dans les options (0) : on respecte. Sinon, sans eux, une texture 256 vue de loin coûte cher et scintille.
+        int mipLevel = askedMip == 0 ? 0 : Math.max(askedMip, AtlasConfig.mipmaps());
         boolean iris = fr.lapapeterie.atlas.compat.IrisCompat.shaderPackInUse();
         int cap = iris ? maxSize : AtlasConfig.pageSize(maxSize);
         if (iris) AtlasPages.LOG.info("Shaderpack Iris actif : pages de {} (une seule si possible)", cap);
